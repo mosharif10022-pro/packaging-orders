@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>متابعة أوردرات التعبئة</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--bg:#f3f6fa;--line:#e1e8f0;--text:#172536;--muted:#6b7b8e;--green:#16845b;--orange:#b96a12;--red:#c13e45}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(120deg,#102b46,#1b527c);color:white;padding:20px 16px 24px}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:20px;font-weight:700}.sub{font-size:12px;opacity:.8;margin-top:6px}
+main{max-width:1100px;margin:18px auto;padding:0 14px 40px}
+nav{display:flex;gap:8px;overflow:auto;margin-bottom:16px}
+nav button,.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;font-size:14px;cursor:pointer}
+nav button{background:white;color:#42566b;border:1px solid var(--line);white-space:nowrap}
+nav button.active,.primary{background:var(--blue);color:white}
+.btn.secondary{background:#e8eff6;color:#24445f}.btn.danger{background:#fff0f0;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 3px 12px #19334b08}
+.metric small{color:var(--muted)}.metric strong{display:block;font-size:25px;margin-top:8px}
+.panel{margin-bottom:14px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+h2{font-size:17px;margin:0}h3{font-size:15px;margin:0 0 12px}
+.muted{color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+input,select,textarea{width:100%;border:1px solid #d6e0ea;border-radius:9px;padding:11px;background:#fff;font:inherit;font-size:14px;color:var(--text)}
+textarea{min-height:75px;resize:vertical}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.field{margin-bottom:12px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:right;font-size:13px}th{color:#53677b;background:#f7f9fc}
+.status{display:inline-block;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:bold;background:#e8f5ef;color:var(--green)}
+.status.stop{background:#fff2e5;color:var(--orange)}.status.done{background:#eaf0f8;color:#365b80}
+.progress{height:7px;background:#e8edf2;border-radius:8px;overflow:hidden;margin-top:6px}.progress span{display:block;height:100%;background:#1b9a6c}
+.hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:28px 10px}
+.orderbox{border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px}
+.order-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.order-title{font-weight:700}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.note{background:#fff8e8;border:1px solid #f1dfb4;padding:11px;border-radius:10px;color:#75551c;font-size:12px;line-height:1.7}
+footer{text-align:center;color:#8492a1;font-size:11px;padding:12px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.top{align-items:flex-start}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">📦 نظام متابعة أوردرات التعبئة</div><div class="sub">Packaging Orders & Shift Handover</div></div><div style="font-size:12px;text-align:left">نسخة تأسيسية<br>v0.1</div></div></header>
+<main>
+<nav>
+<button class="active" data-page="dashboard">لوحة التحكم</button>
+<button data-page="orders">الأوردرات</button>
+<button data-page="report">تسجيل وردية</button>
+<button data-page="history">سجل الورديات</button>
+</nav>
+<section id="dashboard">
+<div class="grid">
+<div class="card metric"><small>إجمالي الأوردرات</small><strong id="mAll">0</strong></div>
+<div class="card metric"><small>أوردرات مفتوحة</small><strong id="mOpen">0</strong></div>
+<div class="card metric"><small>إجمالي المطلوب (كرتونة)</small><strong id="mTarget">0</strong></div>
+<div class="card metric"><small>المتبقي (كرتونة)</small><strong id="mRemain">0</strong></div>
+</div>
+<div class="panel"><div class="panel-head"><h2>الأوردرات النشطة</h2><button class="btn primary" onclick="showPage('orders');document.getElementById('orderForm').scrollIntoView({behavior:'smooth'})">＋ إضافة أوردر</button></div><div id="dashOrders"></div></div>
+<div class="note">تنبيه: هذه النسخة الأولية تحفظ البيانات على نفس الجهاز والمتصفح فقط. لن تظهر تحديثات المهندسين الآخرين إلا بعد ربط النظام بقاعدة بيانات سحابية في مرحلة Firebase.</div>
+</section>
+<section id="orders" class="hidden">
+<div class="panel" id="orderForm">
+<div class="panel-head"><h2 id="orderFormTitle">إضافة أوردر جديد</h2><button class="btn secondary" onclick="resetOrderForm()">تفريغ</button></div>
+<form id="addOrderForm">
+<input type="hidden" id="editId">
+<div class="formgrid">
+<div class="field"><label>رقم أمر التشغيل *</label><input id="orderNo" required placeholder="مثال: 453/29"></div>
+<div class="field"><label>اسم المنتج *</label><input id="product" required placeholder="اسم المنتج"></div>
+<div class="field"><label>الكمية المطلوبة (كرتونة) *</label><input id="target" type="number" min="1" required></div>
+<div class="field"><label>رقم خط التعبئة</label><input id="line" placeholder="مثال: خط 3"></div>
+<div class="field"><label>مصدر صرف المخزون</label><input id="source" placeholder="مثال: مخزن التجميد"></div>
+<div class="field"><label>تاريخ بدء الأوردر</label><input id="startDate" type="date"></div>
+</div>
+<div class="field"><label>ملاحظات</label><textarea id="orderNotes" placeholder="أي تعليمات أو تفاصيل مهمة"></textarea></div>
+<button class="btn primary" type="submit">حفظ الأوردر</button>
+</form></div>
+<div class="panel"><div class="panel-head"><h2>قائمة الأوردرات</h2><input id="orderSearch" style="max-width:220px" placeholder="بحث بالرقم أو المنتج"></div><div id="ordersList"></div></div>
+</section>
+<section id="report" class="hidden">
+<div class="panel"><div class="panel-head"><h2>تسجيل تقرير وردية</h2></div>
+<form id="shiftForm">
+<div class="formgrid">
+<div class="field"><label>الأوردر *</label><select id="reportOrder" required></select></div>
+<div class="field"><label>التاريخ *</label><input id="shiftDate" type="date" required></div>
+<div class="field"><label>الوردية *</label><select id="shiftNo"><option>الأولى</option><option>الثانية</option><option>الثالثة</option></select></div>
+<div class="field"><label>اسم المهندس *</label><input id="engineer" required placeholder="اسم المهندس"></div>
+<div class="field"><label>عدد الكراتين المنتجة في الوردية *</label><input id="produced" type="number" min="0" required></div>
+<div class="field"><label>عدد العمال</label><input id="workers" type="number" min="0"></div>
+<div class="field"><label>بداية التشغيل</label><input id="timeStart" type="time"></div>
+<div class="field"><label>نهاية التشغيل</label><input id="timeEnd" type="time"></div>
+<div class="field"><label>حالة الأوردر عند التسليم</label><select id="handoverStatus"><option>جاري التشغيل</option><option>متوقف</option><option>بانتظار خامة</option><option>بانتظار الجودة</option><option>مكتمل</option></select></div>
+<div class="field"><label>التوقفات (بالدقائق)</label><input id="downtime" type="number" min="0" value="0"></div>
+</div>
+<div class="field"><label>سبب التوقف / المشكلة</label><textarea id="issues" placeholder="اكتب السبب ومدة التوقف إن وجدت"></textarea></div>
+<div class="field"><label>ملاحظات وتعليمات للوردية التالية</label><textarea id="handoverNotes" placeholder="ما الذي يجب على المهندس التالي معرفته؟"></textarea></div>
+<div class="note" id="liveBalance">اختر أوردر لعرض المتبقي الحالي.</div>
+<p><button class="btn primary" type="submit">حفظ التقرير وتحديث المتبقي</button></p>
+</form></div>
+</section>
+<section id="history" class="hidden">
+<div class="panel"><div class="panel-head"><h2>سجل تقارير الورديات</h2><input id="historySearch" style="max-width:220px" placeholder="بحث بالمهندس أو الأوردر"></div><div id="historyList"></div></div>
+</section>
+<footer>نظام متابعة أوردرات التعبئة · نسخة تجريبية محلية</footer>
+</main>
+<script>
+const KEY='packaging_orders_v01', REPORTS='packaging_shift_reports_v01';
+let orders=JSON.parse(localStorage.getItem(KEY)||'[]'), reports=JSON.parse(localStorage.getItem(REPORTS)||'[]');
+const $=id=>document.getElementById(id);
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(orders));localStorage.setItem(REPORTS,JSON.stringify(reports));render()};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const producedFor=id=>reports.filter(r=>r.orderId===id).reduce((s,r)=>s+Number(r.produced||0),0);
+const remaining=o=>Math.max(0,Number(o.target)-producedFor(o.id));
+function showPage(p){document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$(p).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function resetOrderForm(){$('addOrderForm').reset();$('editId').value='';$('orderFormTitle').textContent='إضافة أوردر جديد'}
+$('addOrderForm').onsubmit=e=>{e.preventDefault();let id=$('editId').value||String(Date.now());let old=orders.find(o=>o.id===id);let o={id,no:$('orderNo').value.trim(),product:$('product').value.trim(),target:Number($('target').value),line:$('line').value.trim(),source:$('source').value.trim(),startDate:$('startDate').value,notes:$('orderNotes').value,status:old?.status||'مفتوح'};if(old)orders=orders.map(x=>x.id===id?o:x);else orders.unshift(o);resetOrderForm();save();alert('تم حفظ الأوردر')};
+function editOrder(id){let o=orders.find(x=>x.id===id);if(!o)return;$('editId').value=id;$('orderNo').value=o.no;$('product').value=o.product;$('target').value=o.target;$('line').value=o.line;$('source').value=o.source;$('startDate').value=o.startDate;$('orderNotes').value=o.notes;$('orderFormTitle').textContent='تعديل بيانات الأوردر';showPage('orders');$('orderForm').scrollIntoView({behavior:'smooth'})}
+function deleteOrder(id){if(reports.some(r=>r.orderId===id)){alert('لا يمكن حذف أوردر له تقارير ورديات. يمكنك تغيير حالته أو تركه في السجل.');return}if(confirm('هل تريد حذف الأوردر؟')){orders=orders.filter(o=>o.id!==id);save()}}
+function closeOrder(id){let o=orders.find(x=>x.id===id);if(o&&confirm('تغيير حالة الأوردر؟')){o.status=o.status==='مكتمل'?'مفتوح':'مكتمل';save()}}
+function orderCard(o){let done=producedFor(o.id),rem=remaining(o),pct=o.target?Math.min(100,done/o.target*100):0;return `<div class="orderbox"><div class="order-top"><div><div class="order-title">${esc(o.no)} — ${esc(o.product)}</div><div class="muted">${esc(o.line||'لم يحدد الخط')} · ${esc(o.source||'لم يحدد المصدر')}</div></div><span class="status ${o.status==='مكتمل'?'done':''}">${esc(o.status)}</span></div><div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px"><span>المطلوب: <b>${o.target}</b></span><span>تم: <b>${done}</b></span><span>المتبقي: <b>${rem}</b></span></div><div class="progress"><span style="width:${pct}%"></span></div><div class="muted" style="margin-top:5px">نسبة التنفيذ ${pct.toFixed(1)}%</div><div class="actions"><button class="btn secondary" onclick="editOrder('${o.id}')">تعديل</button><button class="btn secondary" onclick="startReport('${o.id}')">تسجيل وردية</button><button class="btn secondary" onclick="closeOrder('${o.id}')">${o.status==='مكتمل'?'إعادة فتح':'إغلاق'}</button><button class="btn danger" onclick="deleteOrder('${o.id}')">حذف</button></div></div>`}
+function renderOrders(){let q=($('orderSearch')?.value||'').toLowerCase();let list=orders.filter(o=>(o.no+' '+o.product).toLowerCase().includes(q));$('ordersList').innerHTML=list.length?list.map(orderCard).join(''):'<div class="empty">لا توجد أوردرات. أضف أول أوردر من النموذج أعلاه.</div>';$('dashOrders').innerHTML=orders.filter(o=>o.status!=='مكتمل').slice(0,5).map(orderCard).join('')||'<div class="empty">لا توجد أوردرات نشطة حالياً.</div>'}
+function fillReportOrders(){let sel=$('reportOrder'),v=sel.value;sel.innerHTML='<option value="">اختر الأوردر</option>'+orders.filter(o=>o.status!=='مكتمل').map(o=>`<option value="${o.id}">${esc(o.no)} — ${esc(o.product)} (متبقي ${remaining(o)})</option>`).join('');if(orders.some(o=>o.id===v))sel.value=v;balance()}
+function balance(){let o=orders.find(x=>x.id===$('reportOrder').value);$('liveBalance').textContent=o?`المطلوب: ${o.target} كرتونة · المنفذ سابقاً: ${producedFor(o.id)} · المتبقي قبل الوردية: ${remaining(o)} كرتونة`:'اختر أوردر لعرض المتبقي الحالي.'}
+$('reportOrder').onchange=balance;
+function startReport(id){showPage('report');$('reportOrder').value=id;balance()}
+$('shiftDate').value=new Date().toISOString().slice(0,10);
+$('shiftForm').onsubmit=e=>{e.preventDefault();let o=orders.find(x=>x.id===$('reportOrder').value);if(!o)return alert('اختر أوردر صحيحاً');let qty=Number($('produced').value),rem=remaining(o);if(qty>rem&&!confirm(`الإنتاج المدخل (${qty}) أكبر من المتبقي (${rem}). هل تريد الحفظ رغم ذلك؟`))return;let r={id:String(Date.now()),orderId:o.id,orderNo:o.no,product:o.product,date:$('shiftDate').value,shift:$('shiftNo').value,engineer:$('engineer').value.trim(),produced:qty,workers:$('workers').value,start:$('timeStart').value,end:$('timeEnd').value,status:$('handoverStatus').value,downtime:$('downtime').value,issues:$('issues').value,notes:$('handoverNotes').value,createdAt:new Date().toISOString()};reports.unshift(r);if(remaining(o)-qty<=0)o.status='مكتمل';save();e.target.reset();$('shiftDate').value=new Date().toISOString().slice(0,10);alert('تم حفظ تقرير الوردية وتحديث المتبقي تلقائياً');showPage('history')};
+function renderHistory(){let q=($('historySearch')?.value||'').toLowerCase();let list=reports.filter(r=>(r.engineer+' '+r.orderNo+' '+r.product).toLowerCase().includes(q));$('historyList').innerHTML=list.length?`<div class="tablewrap"><table><thead><tr><th>التاريخ / الوردية</th><th>الأوردر</th><th>المهندس</th><th>الإنتاج</th><th>المتبقي بعد الوردية</th><th>الحالة والملاحظات</th></tr></thead><tbody>${list.map(r=>{let o=orders.find(x=>x.id===r.orderId);let rem=o?Math.max(0,Number(o.target)-reports.filter(x=>x.orderId===r.orderId&&new Date(x.createdAt)<=new Date(r.createdAt)).reduce((s,x)=>s+Number(x.produced),0)):'—';return `<tr><td>${esc(r.date)}<br>${esc(r.shift)}</td><td>${esc(r.orderNo)}<br>${esc(r.product)}</td><td>${esc(r.engineer)}</td><td>${r.produced}</td><td>${rem}</td><td>${esc(r.status)}<br><span class="muted">${esc(r.notes||r.issues||'—')}</span></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">لا توجد تقارير ورديات مسجلة حتى الآن.</div>'}
+function render(){ $('mAll').textContent=orders.length;$('mOpen').textContent=orders.filter(o=>o.status!=='مكتمل').length;$('mTarget').textContent=orders.reduce((s,o)=>s+Number(o.target),0);$('mRemain').textContent=orders.reduce((s,o)=>s+remaining(o),0);renderOrders();fillReportOrders();renderHistory()}
+$('orderSearch').oninput=renderOrders;$('historySearch').oninput=renderHistory;
+render();
+</script>
+</body></html>
