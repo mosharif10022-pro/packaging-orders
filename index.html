@@ -1,135 +1,241 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b46">
-<title>متابعة أوردرات التعبئة</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12324d"><title>خطة تنفيذ أوردرات التعبئة</title>
 <style>
-:root{--navy:#102b46;--blue:#1769aa;--bg:#f3f6fa;--line:#e1e8f0;--text:#172536;--muted:#6b7b8e;--green:#16845b;--orange:#b96a12;--red:#c13e45}
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{background:linear-gradient(120deg,#102b46,#1b527c);color:white;padding:20px 16px 24px}
-.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:20px;font-weight:700}.sub{font-size:12px;opacity:.8;margin-top:6px}
-main{max-width:1100px;margin:18px auto;padding:0 14px 40px}
-nav{display:flex;gap:8px;overflow:auto;margin-bottom:16px}
-nav button,.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;font-size:14px;cursor:pointer}
-nav button{background:white;color:#42566b;border:1px solid var(--line);white-space:nowrap}
-nav button.active,.primary{background:var(--blue);color:white}
-.btn.secondary{background:#e8eff6;color:#24445f}.btn.danger{background:#fff0f0;color:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 3px 12px #19334b08}
-.metric small{color:var(--muted)}.metric strong{display:block;font-size:25px;margin-top:8px}
-.panel{margin-bottom:14px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
-h2{font-size:17px;margin:0}h3{font-size:15px;margin:0 0 12px}
-.muted{color:var(--muted);font-size:12px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap}
-input,select,textarea{width:100%;border:1px solid #d6e0ea;border-radius:9px;padding:11px;background:#fff;font:inherit;font-size:14px;color:var(--text)}
-textarea{min-height:75px;resize:vertical}
-label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
-.field{margin-bottom:12px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:right;font-size:13px}th{color:#53677b;background:#f7f9fc}
-.status{display:inline-block;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:bold;background:#e8f5ef;color:var(--green)}
-.status.stop{background:#fff2e5;color:var(--orange)}.status.done{background:#eaf0f8;color:#365b80}
-.progress{height:7px;background:#e8edf2;border-radius:8px;overflow:hidden;margin-top:6px}.progress span{display:block;height:100%;background:#1b9a6c}
-.hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:28px 10px}
-.orderbox{border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px}
-.order-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.order-title{font-weight:700}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.note{background:#fff8e8;border:1px solid #f1dfb4;padding:11px;border-radius:10px;color:#75551c;font-size:12px;line-height:1.7}
-footer{text-align:center;color:#8492a1;font-size:11px;padding:12px}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.top{align-items:flex-start}.brand{font-size:17px}}
-</style>
-</head>
+:root{--navy:#12324d;--blue:#176da7;--bg:#f3f6f9;--line:#dfe7ee;--text:#172b3d;--muted:#718194;--green:#16845b;--amber:#a86412;--red:#bd3d49}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102b43,#1d557b);color:#fff;padding:18px 16px}
+.head{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:19px;margin:0}.sub{font-size:11px;opacity:.8;margin-top:6px}
+main{max-width:1050px;margin:16px auto;padding:0 12px 35px}
+nav{display:flex;gap:7px;overflow:auto;margin-bottom:13px}
+nav button,.btn{border:0;border-radius:9px;padding:11px 14px;font-weight:bold;font-size:13px;cursor:pointer;white-space:nowrap}
+nav button{background:white;color:#536779;border:1px solid var(--line)}nav button.active,.primary{background:var(--blue);color:white}
+.secondary{background:#eaf0f5;color:#284a65}.danger{background:#fff0f0;color:var(--red)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:12px}
+.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+h2{font-size:16px;margin:0}h3{font-size:14px;margin:0 0 12px}
+small,.muted{color:var(--muted)}small{font-size:11px}
+input,select,textarea{width:100%;border:1px solid #d5dfe8;border-radius:8px;padding:11px;font:inherit;font-size:14px;background:#fff;color:var(--text)}
+label{font-size:12px;font-weight:bold;display:block;margin-bottom:6px}.field{margin-bottom:11px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hidden{display:none!important}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.weekbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.weekbar input{width:auto;min-width:145px}
+.order{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;margin:9px 0}
+.orderhead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.orderno{font-weight:bold;font-size:14px}.product{font-size:13px;color:#536779;margin-top:5px}
+.pill{font-size:10px;border-radius:20px;padding:5px 8px;background:#e9f5ef;color:var(--green);font-weight:bold}
+.pill.done{background:#eaf0f7;color:#45627e}.pill.warn{background:#fff3e4;color:var(--amber)}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+.num{background:#f5f8fb;border-radius:8px;padding:9px 7px}.num span{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.num b{font-size:16px}
+.bar{height:6px;background:#e6edf2;border-radius:9px;overflow:hidden}.bar i{height:100%;display:block;background:#189567}
+.note{font-size:11px;color:#785b27;background:#fff8e9;border:1px solid #f0dfb8;padding:9px;border-radius:8px;margin-top:9px;line-height:1.7}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.tablewrap{overflow:auto}#reviewRows input{min-width:90px;padding:8px;font-size:12px}#reviewRows td{padding:6px;border-bottom:1px solid var(--line)}.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:13px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.summary div{background:white;border:1px solid var(--line);border-radius:10px;padding:11px}.summary small{display:block}.summary b{font-size:19px;display:block;margin-top:5px}
+.inlinehelp{font-size:11px;color:var(--muted);line-height:1.7;margin:4px 0 12px}
+footer{text-align:center;color:#8492a1;font-size:10px;padding:12px}
+@media(max-width:600px){.formgrid{grid-template-columns:1fr}.numbers{grid-template-columns:repeat(2,1fr)}h1{font-size:16px}.head{align-items:flex-start}}
+</style></head>
 <body>
-<header><div class="top"><div><div class="brand">📦 نظام متابعة أوردرات التعبئة</div><div class="sub">Packaging Orders & Shift Handover</div></div><div style="font-size:12px;text-align:left">نسخة تأسيسية<br>v0.1</div></div></header>
+<header><div class="head"><div><h1>📦 خطة تنفيذ أوردرات التعبئة</h1><div class="sub">Packaging Weekly Plan & Production Follow-up</div></div><div style="font-size:11px;text-align:left">نسخة تجريبية<br>v0.2</div></div></header>
 <main>
 <nav>
-<button class="active" data-page="dashboard">لوحة التحكم</button>
-<button data-page="orders">الأوردرات</button>
-<button data-page="report">تسجيل وردية</button>
-<button data-page="history">سجل الورديات</button>
+<button class="active" data-tab="plan">خطة التنفيذ</button>
+<button data-tab="entry">تسجيل إنتاج الوردية</button>
+<button data-tab="manager">إدارة الخطة الأسبوعية</button>
+<button data-tab="importer">الاستيراد الذكي</button>
 </nav>
-<section id="dashboard">
-<div class="grid">
-<div class="card metric"><small>إجمالي الأوردرات</small><strong id="mAll">0</strong></div>
-<div class="card metric"><small>أوردرات مفتوحة</small><strong id="mOpen">0</strong></div>
-<div class="card metric"><small>إجمالي المطلوب (كرتونة)</small><strong id="mTarget">0</strong></div>
-<div class="card metric"><small>المتبقي (كرتونة)</small><strong id="mRemain">0</strong></div>
+<section id="plan">
+<div class="panel">
+<div class="weekbar"><div><h2>خطة التعبئة</h2><small>الأوردرات المطلوبة للتنفيذ خلال الأسبوع</small></div><div><label>أسبوع الخطة</label><input id="week" type="week"></div></div>
 </div>
-<div class="panel"><div class="panel-head"><h2>الأوردرات النشطة</h2><button class="btn primary" onclick="showPage('orders');document.getElementById('orderForm').scrollIntoView({behavior:'smooth'})">＋ إضافة أوردر</button></div><div id="dashOrders"></div></div>
-<div class="note">تنبيه: هذه النسخة الأولية تحفظ البيانات على نفس الجهاز والمتصفح فقط. لن تظهر تحديثات المهندسين الآخرين إلا بعد ربط النظام بقاعدة بيانات سحابية في مرحلة Firebase.</div>
-</section>
-<section id="orders" class="hidden">
-<div class="panel" id="orderForm">
-<div class="panel-head"><h2 id="orderFormTitle">إضافة أوردر جديد</h2><button class="btn secondary" onclick="resetOrderForm()">تفريغ</button></div>
-<form id="addOrderForm">
-<input type="hidden" id="editId">
-<div class="formgrid">
-<div class="field"><label>رقم أمر التشغيل *</label><input id="orderNo" required placeholder="مثال: 453/29"></div>
-<div class="field"><label>اسم المنتج *</label><input id="product" required placeholder="اسم المنتج"></div>
-<div class="field"><label>الكمية المطلوبة (كرتونة) *</label><input id="target" type="number" min="1" required></div>
-<div class="field"><label>رقم خط التعبئة</label><input id="line" placeholder="مثال: خط 3"></div>
-<div class="field"><label>مصدر صرف المخزون</label><input id="source" placeholder="مثال: مخزن التجميد"></div>
-<div class="field"><label>تاريخ بدء الأوردر</label><input id="startDate" type="date"></div>
+<div class="summary">
+<div><small>عدد الأوردرات</small><b id="count">0</b></div>
+<div><small>إجمالي المطلوب تعبئته</small><b id="total">0</b></div>
+<div><small>إجمالي المتبقي</small><b id="remainingTotal">0</b></div>
 </div>
-<div class="field"><label>ملاحظات</label><textarea id="orderNotes" placeholder="أي تعليمات أو تفاصيل مهمة"></textarea></div>
-<button class="btn primary" type="submit">حفظ الأوردر</button>
-</form></div>
-<div class="panel"><div class="panel-head"><h2>قائمة الأوردرات</h2><input id="orderSearch" style="max-width:220px" placeholder="بحث بالرقم أو المنتج"></div><div id="ordersList"></div></div>
+<div class="panel"><div class="panelhead"><h2>أوردرات خطة التنفيذ</h2><input id="search" placeholder="بحث برقم الأمر أو المنتج" style="max-width:190px"></div><div id="planList"></div></div>
+<div class="inlinehelp">يُحسب المطلوب تعبئته = الكمية الأصلية − رواكد الثلاجات. والمتبقي = المطلوب تعبئته − إجمالي ما سجلته الورديات.</div>
 </section>
-<section id="report" class="hidden">
-<div class="panel"><div class="panel-head"><h2>تسجيل تقرير وردية</h2></div>
-<form id="shiftForm">
+<section id="entry" class="hidden">
+<div class="panel">
+<div class="panelhead"><h2>تسجيل ما تم إنتاجه</h2></div>
+<p class="inlinehelp">اختر أمر الشغل، ثم أدخل إنتاج ورديتك فقط. سيُضاف الرقم إلى إجمالي المنفذ ويُحدّث المتبقي تلقائياً للمهندس التالي.</p>
+<form id="productionForm">
+<div class="field"><label>أمر الشغل والمنتج *</label><select id="orderPick" required></select></div>
+<div class="summary" style="margin-top:8px">
+<div><small>المطلوب تعبئته</small><b id="entryTarget">—</b></div>
+<div><small>تم سابقاً</small><b id="entryDone">—</b></div>
+<div><small>المتبقي حالياً</small><b id="entryRemain">—</b></div>
+</div>
 <div class="formgrid">
-<div class="field"><label>الأوردر *</label><select id="reportOrder" required></select></div>
-<div class="field"><label>التاريخ *</label><input id="shiftDate" type="date" required></div>
-<div class="field"><label>الوردية *</label><select id="shiftNo"><option>الأولى</option><option>الثانية</option><option>الثالثة</option></select></div>
+<div class="field"><label>تاريخ الوردية *</label><input type="date" id="date" required></div>
+<div class="field"><label>الوردية *</label><select id="shift"><option>الأولى</option><option>الثانية</option><option>الثالثة</option></select></div>
 <div class="field"><label>اسم المهندس *</label><input id="engineer" required placeholder="اسم المهندس"></div>
-<div class="field"><label>عدد الكراتين المنتجة في الوردية *</label><input id="produced" type="number" min="0" required></div>
-<div class="field"><label>عدد العمال</label><input id="workers" type="number" min="0"></div>
-<div class="field"><label>بداية التشغيل</label><input id="timeStart" type="time"></div>
-<div class="field"><label>نهاية التشغيل</label><input id="timeEnd" type="time"></div>
-<div class="field"><label>حالة الأوردر عند التسليم</label><select id="handoverStatus"><option>جاري التشغيل</option><option>متوقف</option><option>بانتظار خامة</option><option>بانتظار الجودة</option><option>مكتمل</option></select></div>
-<div class="field"><label>التوقفات (بالدقائق)</label><input id="downtime" type="number" min="0" value="0"></div>
+<div class="field"><label>ما تم إنتاجه في الوردية (كرتونة) *</label><input id="qty" type="number" min="0" step="1" required placeholder="اكتب الكمية"></div>
 </div>
-<div class="field"><label>سبب التوقف / المشكلة</label><textarea id="issues" placeholder="اكتب السبب ومدة التوقف إن وجدت"></textarea></div>
-<div class="field"><label>ملاحظات وتعليمات للوردية التالية</label><textarea id="handoverNotes" placeholder="ما الذي يجب على المهندس التالي معرفته؟"></textarea></div>
-<div class="note" id="liveBalance">اختر أوردر لعرض المتبقي الحالي.</div>
-<p><button class="btn primary" type="submit">حفظ التقرير وتحديث المتبقي</button></p>
+<div class="field"><label>ملاحظة مختصرة (اختياري)</label><textarea id="remark" rows="2" placeholder="مثال: توقف الخط، انتظار خامة، ملاحظة تسليم..."></textarea></div>
+<button class="btn primary" type="submit">حفظ الإنتاج وتحديث المتبقي</button>
 </form></div>
+<div class="panel"><h3>آخر تسجيلات الإنتاج</h3><div id="recent"></div></div>
 </section>
-<section id="history" class="hidden">
-<div class="panel"><div class="panel-head"><h2>سجل تقارير الورديات</h2><input id="historySearch" style="max-width:220px" placeholder="بحث بالمهندس أو الأوردر"></div><div id="historyList"></div></div>
+<section id="manager" class="hidden">
+<div class="panel">
+<div class="panelhead"><h2>إدخال أوردرات الأسبوع</h2><span class="pill">مدير التعبئة</span></div>
+<p class="inlinehelp">أدخل بيانات كل أمر شغل مرة واحدة في بداية الأسبوع. يمكن إضافة عدة أوردرات تباعاً.</p>
+<form id="orderForm">
+<div class="formgrid">
+<div class="field"><label>أمر الشغل *</label><input id="no" required placeholder="مثال: 453/29"></div>
+<div class="field"><label>اسم المنتج *</label><input id="product" required placeholder="مثال: رمان جرين أيس"></div>
+<div class="field"><label>الكمية الأصلية المطلوبة (كرتونة) *</label><input id="target" type="number" min="1" required></div>
+<div class="field"><label>رواكد الثلاجات (كرتونة)</label><input id="stock" type="number" min="0" value="0"></div>
+<div class="field"><label>مصدر الخامة / ملاحظات المخزون</label><input id="stockSource" placeholder="مثال: رصيد ثلاجة 2"></div>
+<div class="field"><label>خط التعبئة (اختياري)</label><input id="line" placeholder="مثال: خط 3"></div>
+</div>
+<div class="note">الرواكد تُخصم تلقائياً من الكمية الأصلية لتحديد المطلوب تعبئته. مثال: 2,850 − 350 رواكد = 2,500 كرتونة مطلوب تعبئتها.</div>
+<div class="actions"><button class="btn primary" type="submit">＋ إضافة الأوردر للخطة</button><button class="btn secondary" type="button" id="clearForm">تفريغ الحقول</button></div>
+</form></div>
+<div class="panel"><div class="panelhead"><h2>الأوردرات المسجلة</h2></div><div id="managerList"></div></div>
 </section>
-<footer>نظام متابعة أوردرات التعبئة · نسخة تجريبية محلية</footer>
+
+<section id="importer" class="hidden">
+<div class="panel">
+ <div class="panelhead"><h2>🤖 الاستيراد الذكي لخطة التعبئة</h2><span class="pill">مساعد الاستيراد</span></div>
+ <p class="inlinehelp">ارفع ملف التخطيط بأي من الصيغ المدعومة. سيحاول النظام قراءة الجداول والنصوص واستخراج أوامر التشغيل، ثم يعرضها عليك للمراجعة قبل إضافتها للخطة.</p>
+ <div class="field"><label>ملفات التخطيط (يمكن اختيار أكثر من ملف)</label>
+ <input id="planFiles" type="file" multiple accept=".xlsx,.xls,.csv,.pdf,.png,.jpg,.jpeg,.webp,.docx">
+ <div class="inlinehelp">يدعم Excel وCSV وPDF والصور وWord. قراءة الملفات الممسوحة ضوئياً تحتاج اتصال إنترنت لتحميل محرك OCR.</div></div>
+ <div class="actions"><button class="btn primary" id="analyzeFiles" type="button">تحليل الملفات واستخراج الأوردرات</button><button class="btn secondary" id="clearImport" type="button">مسح الملفات والنتائج</button></div>
+ <div id="importStatus" class="note hidden"></div>
+</div>
+<div class="panel hidden" id="reviewPanel">
+ <div class="panelhead"><h2>مراجعة البيانات المستخرجة</h2><span id="reviewCount" class="pill warn">0 أوردر</span></div>
+ <p class="inlinehelp">راجع كل صف وعدّل البيانات غير الصحيحة. الكمية هنا هي الكمية الأصلية الواردة في ملف التخطيط، ويمكن إضافة الرواكد بعد الاستيراد من إدارة الخطة.</p>
+ <div class="tablewrap"><table style="width:100%;border-collapse:collapse;min-width:700px"><thead><tr><th>أمر الشغل</th><th>المنتج</th><th>الكمية (كرتونة)</th><th>التاريخ</th><th>الوردية</th><th>المصدر</th><th>حذف</th></tr></thead><tbody id="reviewRows"></tbody></table></div>
+ <div class="actions"><button class="btn primary" id="importApproved" type="button">اعتماد واستيراد الأوردرات</button></div>
+</div>
+</section>
+<footer>نظام متابعة أوردرات التعبئة · النسخة التجريبية تحفظ البيانات محلياً على هذا الجهاز</footer>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
-const KEY='packaging_orders_v01', REPORTS='packaging_shift_reports_v01';
-let orders=JSON.parse(localStorage.getItem(KEY)||'[]'), reports=JSON.parse(localStorage.getItem(REPORTS)||'[]');
-const $=id=>document.getElementById(id);
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(orders));localStorage.setItem(REPORTS,JSON.stringify(reports));render()};
+const OKEY='packaging_weekly_orders_v02',RKEY='packaging_weekly_production_v02';
+let orders=JSON.parse(localStorage.getItem(OKEY)||'[]'), logs=JSON.parse(localStorage.getItem(RKEY)||'[]');
+const $=id=>document.getElementById(id), n=x=>Number(x||0);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const producedFor=id=>reports.filter(r=>r.orderId===id).reduce((s,r)=>s+Number(r.produced||0),0);
-const remaining=o=>Math.max(0,Number(o.target)-producedFor(o.id));
-function showPage(p){document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$(p).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function resetOrderForm(){$('addOrderForm').reset();$('editId').value='';$('orderFormTitle').textContent='إضافة أوردر جديد'}
-$('addOrderForm').onsubmit=e=>{e.preventDefault();let id=$('editId').value||String(Date.now());let old=orders.find(o=>o.id===id);let o={id,no:$('orderNo').value.trim(),product:$('product').value.trim(),target:Number($('target').value),line:$('line').value.trim(),source:$('source').value.trim(),startDate:$('startDate').value,notes:$('orderNotes').value,status:old?.status||'مفتوح'};if(old)orders=orders.map(x=>x.id===id?o:x);else orders.unshift(o);resetOrderForm();save();alert('تم حفظ الأوردر')};
-function editOrder(id){let o=orders.find(x=>x.id===id);if(!o)return;$('editId').value=id;$('orderNo').value=o.no;$('product').value=o.product;$('target').value=o.target;$('line').value=o.line;$('source').value=o.source;$('startDate').value=o.startDate;$('orderNotes').value=o.notes;$('orderFormTitle').textContent='تعديل بيانات الأوردر';showPage('orders');$('orderForm').scrollIntoView({behavior:'smooth'})}
-function deleteOrder(id){if(reports.some(r=>r.orderId===id)){alert('لا يمكن حذف أوردر له تقارير ورديات. يمكنك تغيير حالته أو تركه في السجل.');return}if(confirm('هل تريد حذف الأوردر؟')){orders=orders.filter(o=>o.id!==id);save()}}
-function closeOrder(id){let o=orders.find(x=>x.id===id);if(o&&confirm('تغيير حالة الأوردر؟')){o.status=o.status==='مكتمل'?'مفتوح':'مكتمل';save()}}
-function orderCard(o){let done=producedFor(o.id),rem=remaining(o),pct=o.target?Math.min(100,done/o.target*100):0;return `<div class="orderbox"><div class="order-top"><div><div class="order-title">${esc(o.no)} — ${esc(o.product)}</div><div class="muted">${esc(o.line||'لم يحدد الخط')} · ${esc(o.source||'لم يحدد المصدر')}</div></div><span class="status ${o.status==='مكتمل'?'done':''}">${esc(o.status)}</span></div><div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px"><span>المطلوب: <b>${o.target}</b></span><span>تم: <b>${done}</b></span><span>المتبقي: <b>${rem}</b></span></div><div class="progress"><span style="width:${pct}%"></span></div><div class="muted" style="margin-top:5px">نسبة التنفيذ ${pct.toFixed(1)}%</div><div class="actions"><button class="btn secondary" onclick="editOrder('${o.id}')">تعديل</button><button class="btn secondary" onclick="startReport('${o.id}')">تسجيل وردية</button><button class="btn secondary" onclick="closeOrder('${o.id}')">${o.status==='مكتمل'?'إعادة فتح':'إغلاق'}</button><button class="btn danger" onclick="deleteOrder('${o.id}')">حذف</button></div></div>`}
-function renderOrders(){let q=($('orderSearch')?.value||'').toLowerCase();let list=orders.filter(o=>(o.no+' '+o.product).toLowerCase().includes(q));$('ordersList').innerHTML=list.length?list.map(orderCard).join(''):'<div class="empty">لا توجد أوردرات. أضف أول أوردر من النموذج أعلاه.</div>';$('dashOrders').innerHTML=orders.filter(o=>o.status!=='مكتمل').slice(0,5).map(orderCard).join('')||'<div class="empty">لا توجد أوردرات نشطة حالياً.</div>'}
-function fillReportOrders(){let sel=$('reportOrder'),v=sel.value;sel.innerHTML='<option value="">اختر الأوردر</option>'+orders.filter(o=>o.status!=='مكتمل').map(o=>`<option value="${o.id}">${esc(o.no)} — ${esc(o.product)} (متبقي ${remaining(o)})</option>`).join('');if(orders.some(o=>o.id===v))sel.value=v;balance()}
-function balance(){let o=orders.find(x=>x.id===$('reportOrder').value);$('liveBalance').textContent=o?`المطلوب: ${o.target} كرتونة · المنفذ سابقاً: ${producedFor(o.id)} · المتبقي قبل الوردية: ${remaining(o)} كرتونة`:'اختر أوردر لعرض المتبقي الحالي.'}
-$('reportOrder').onchange=balance;
-function startReport(id){showPage('report');$('reportOrder').value=id;balance()}
-$('shiftDate').value=new Date().toISOString().slice(0,10);
-$('shiftForm').onsubmit=e=>{e.preventDefault();let o=orders.find(x=>x.id===$('reportOrder').value);if(!o)return alert('اختر أوردر صحيحاً');let qty=Number($('produced').value),rem=remaining(o);if(qty>rem&&!confirm(`الإنتاج المدخل (${qty}) أكبر من المتبقي (${rem}). هل تريد الحفظ رغم ذلك؟`))return;let r={id:String(Date.now()),orderId:o.id,orderNo:o.no,product:o.product,date:$('shiftDate').value,shift:$('shiftNo').value,engineer:$('engineer').value.trim(),produced:qty,workers:$('workers').value,start:$('timeStart').value,end:$('timeEnd').value,status:$('handoverStatus').value,downtime:$('downtime').value,issues:$('issues').value,notes:$('handoverNotes').value,createdAt:new Date().toISOString()};reports.unshift(r);if(remaining(o)-qty<=0)o.status='مكتمل';save();e.target.reset();$('shiftDate').value=new Date().toISOString().slice(0,10);alert('تم حفظ تقرير الوردية وتحديث المتبقي تلقائياً');showPage('history')};
-function renderHistory(){let q=($('historySearch')?.value||'').toLowerCase();let list=reports.filter(r=>(r.engineer+' '+r.orderNo+' '+r.product).toLowerCase().includes(q));$('historyList').innerHTML=list.length?`<div class="tablewrap"><table><thead><tr><th>التاريخ / الوردية</th><th>الأوردر</th><th>المهندس</th><th>الإنتاج</th><th>المتبقي بعد الوردية</th><th>الحالة والملاحظات</th></tr></thead><tbody>${list.map(r=>{let o=orders.find(x=>x.id===r.orderId);let rem=o?Math.max(0,Number(o.target)-reports.filter(x=>x.orderId===r.orderId&&new Date(x.createdAt)<=new Date(r.createdAt)).reduce((s,x)=>s+Number(x.produced),0)):'—';return `<tr><td>${esc(r.date)}<br>${esc(r.shift)}</td><td>${esc(r.orderNo)}<br>${esc(r.product)}</td><td>${esc(r.engineer)}</td><td>${r.produced}</td><td>${rem}</td><td>${esc(r.status)}<br><span class="muted">${esc(r.notes||r.issues||'—')}</span></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">لا توجد تقارير ورديات مسجلة حتى الآن.</div>'}
-function render(){ $('mAll').textContent=orders.length;$('mOpen').textContent=orders.filter(o=>o.status!=='مكتمل').length;$('mTarget').textContent=orders.reduce((s,o)=>s+Number(o.target),0);$('mRemain').textContent=orders.reduce((s,o)=>s+remaining(o),0);renderOrders();fillReportOrders();renderHistory()}
-$('orderSearch').oninput=renderOrders;$('historySearch').oninput=renderHistory;
+const required=o=>Math.max(0,n(o.target)-n(o.stock));
+const done=o=>logs.filter(x=>x.orderId===o.id).reduce((s,x)=>s+n(x.qty),0);
+const rem=o=>Math.max(0,required(o)-done(o));
+function save(){localStorage.setItem(OKEY,JSON.stringify(orders));localStorage.setItem(RKEY,JSON.stringify(logs));render()}
+function show(tab){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));$(tab).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+function card(o,manager=false){let req=required(o),d=done(o),r=rem(o),pct=req?Math.min(100,d/req*100):100;return `<div class="order"><div class="orderhead"><div><div class="orderno">${esc(o.no)}</div><div class="product">${esc(o.product)}${o.line?' · '+esc(o.line):''}</div></div><span class="pill ${r===0?'done':''}">${r===0?'مكتمل':'قيد التنفيذ'}</span></div><div class="numbers"><div class="num"><span>المطلوب تعبئته</span><b>${req.toLocaleString('en-US')}</b></div><div class="num"><span>تم إنتاجه</span><b>${d.toLocaleString('en-US')}</b></div><div class="num"><span>المتبقي</span><b>${r.toLocaleString('en-US')}</b></div><div class="num"><span>رواكد الثلاجات</span><b>${n(o.stock).toLocaleString('en-US')}</b></div></div><div class="bar"><i style="width:${pct}%"></i></div>${n(o.stock)>0?`<div class="note">رواكد الثلاجات: ${n(o.stock)} كرتونة${o.stockSource?' · '+esc(o.stockSource):''} — تم خصمها من الكمية الأصلية قبل حساب المطلوب تعبئته.</div>`:''}${o.note?`<div class="note">${esc(o.note)}</div>`:''}<div class="actions">${manager?`<button class="btn secondary" onclick="editOrder('${o.id}')">تعديل</button><button class="btn danger" onclick="removeOrder('${o.id}')">حذف</button>`:`<button class="btn primary" onclick="chooseOrder('${o.id}')">تسجيل إنتاج الوردية</button>`}</div></div>`}
+function render(){let q=($('search').value||'').toLowerCase();let filtered=orders.filter(o=>(o.no+' '+o.product).toLowerCase().includes(q));$('planList').innerHTML=filtered.length?filtered.map(o=>card(o)).join(''):'<div class="empty">لا توجد أوردرات في الخطة. يقوم مدير التعبئة بإضافتها من إدارة الخطة الأسبوعية.</div>';$('count').textContent=orders.length;$('total').textContent=orders.reduce((s,o)=>s+required(o),0).toLocaleString('en-US');$('remainingTotal').textContent=orders.reduce((s,o)=>s+rem(o),0).toLocaleString('en-US');$('managerList').innerHTML=orders.length?orders.map(o=>card(o,true)).join(''):'<div class="empty">لم تتم إضافة أوردرات هذا الأسبوع.</div>';let v=$('orderPick').value;$('orderPick').innerHTML='<option value="">اختر أمر الشغل</option>'+orders.filter(o=>rem(o)>0).map(o=>`<option value="${o.id}">${esc(o.no)} — ${esc(o.product)} (متبقي ${rem(o)})</option>`).join('');if(orders.some(o=>o.id===v&&rem(o)>0))$('orderPick').value=v;updateBalance();$('recent').innerHTML=logs.slice(0,6).map(l=>`<div class="order"><b>${esc(l.no)} — ${esc(l.product)}</b><div class="product">${esc(l.date)} · الوردية ${esc(l.shift)} · م. ${esc(l.engineer)}</div><div style="margin-top:6px">تم إنتاج <b>${n(l.qty)}</b> كرتونة</div>${l.remark?`<small>${esc(l.remark)}</small>`:''}</div>`).join('')||'<div class="empty">لا توجد تسجيلات حتى الآن.</div>'}
+function updateBalance(){let o=orders.find(x=>x.id===$('orderPick').value);$('entryTarget').textContent=o?required(o).toLocaleString('en-US'):'—';$('entryDone').textContent=o?done(o).toLocaleString('en-US'):'—';$('entryRemain').textContent=o?rem(o).toLocaleString('en-US'):'—'}
+$('orderPick').onchange=updateBalance;$('search').oninput=render;
+$('orderForm').onsubmit=e=>{e.preventDefault();let id=String(Date.now());let o={id,no:$('no').value.trim(),product:$('product').value.trim(),target:n($('target').value),stock:n($('stock').value),stockSource:$('stockSource').value.trim(),line:$('line').value.trim(),week:$('week').value};if(o.stock>o.target)return alert('رواكد الثلاجات لا يمكن أن تتجاوز الكمية الأصلية المطلوبة.');orders.unshift(o);e.target.reset();$('stock').value=0;save();alert('تمت إضافة الأوردر إلى خطة التنفيذ.')};
+$('clearForm').onclick=()=>$('orderForm').reset();
+function editOrder(id){let o=orders.find(x=>x.id===id);if(!o)return;let t=prompt('الكمية الأصلية المطلوبة بالكرتونة:',o.target);if(t===null)return;let s=prompt('رواكد الثلاجات بالكرتونة:',o.stock);if(s===null)return;if(n(t)<1||n(s)<0||n(s)>n(t))return alert('راجع الكميات المدخلة.');let p=prompt('ملاحظات رواكد الثلاجات / مصدرها:',o.stockSource||'');if(p===null)return;o.target=n(t);o.stock=n(s);o.stockSource=p;save()}
+function removeOrder(id){if(logs.some(l=>l.orderId===id))return alert('لا يمكن حذف أوردر تم تسجيل إنتاج عليه؛ للحفاظ على سجل التنفيذ.');if(confirm('حذف الأوردر من الخطة؟')){orders=orders.filter(o=>o.id!==id);save()}}
+function chooseOrder(id){show('entry');$('orderPick').value=id;updateBalance()}
+$('productionForm').onsubmit=e=>{e.preventDefault();let o=orders.find(x=>x.id===$('orderPick').value);if(!o)return alert('اختر الأوردر أولاً.');let q=n($('qty').value);if(q>rem(o))return alert('الكمية المدخلة أكبر من المتبقي. المتبقي الحالي '+rem(o)+' كرتونة.');let l={id:String(Date.now()),orderId:o.id,no:o.no,product:o.product,date:$('date').value,shift:$('shift').value,engineer:$('engineer').value.trim(),qty:q,remark:$('remark').value.trim()};logs.unshift(l);save();e.target.reset();$('date').value=new Date().toISOString().slice(0,10);alert('تم تسجيل الإنتاج وتحديث المتبقي.');show('plan')};
+$('date').value=new Date().toISOString().slice(0,10);
+const now=new Date();const d=new Date(now.getTime()-((now.getDay()+6)%7)*86400000);$('week').value=d.getFullYear()+'-W'+String(Math.ceil((((d-new Date(d.getFullYear(),0,1))/86400000)+new Date(d.getFullYear(),0,1).getDay()+1)/7)).padStart(2,'0');
+
+// Smart import: extracts tabular/text content locally, then asks the manager to review.
+let extractedOrders=[];
+const importStatus=(msg,show=true)=>{$('importStatus').textContent=msg;$('importStatus').classList.toggle('hidden',!show)};
+const normKey=x=>String(x||'').toLowerCase().replace(/[\s_\-./\\()]+/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
+function findCol(headers,terms){return headers.findIndex(h=>terms.some(t=>normKey(h).includes(normKey(t))))}
+function parseRows(rows,source){
+ if(!rows||!rows.length)return;
+ let headers=rows[0].map(x=>String(x??'').trim());
+ let no=findCol(headers,['operationorderno','orderno','workorder','امرالشغل','امرتشغيل','رقمالامر','كودالامر']);
+ let product=findCol(headers,['product','item','الصنف','المنتج','اسم المنتج']);
+ let qty=findCol(headers,['cr/bag','carton','cartons','quantity','qty','الكمية','كرتون','كرتونه']);
+ let date=findCol(headers,['date','التاريخ','day']);
+ let shift=findCol(headers,['shift','الوردية','ورديه']);
+ let inv=findCol(headers,['inventoryreleasefrom','releasefrom','المخزون','مصدرالصرف']);
+ // If header row is not recognized, inspect first rows for a likely order number and product/quantity.
+ if(no<0||product<0||qty<0){
+   const all=rows.slice(0,Math.min(rows.length,5)).map(r=>r.map(x=>String(x??'').trim()));
+   let best=-1,bestScore=0;
+   all.forEach((r,i)=>{let score=r.filter(v=>/^\d{2,4}[\/-]\d{1,4}$/.test(v)).length+r.filter(v=>/[ء-يA-Za-z]{3,}/.test(v)).length;if(score>bestScore){bestScore=score;best=i}});
+   if(best>=0){headers=all[best];no=findCol(headers,['operationorderno','orderno','workorder','امرالشغل','امرتشغيل','رقمالامر']);product=findCol(headers,['product','item','المنتج','الصنف']);qty=findCol(headers,['cr/bag','carton','cartons','quantity','qty','الكمية','كرتون']);}
+ }
+ if(no<0||product<0||qty<0)return;
+ for(let i=1;i<rows.length;i++){
+  const r=rows[i]||[],orderNo=String(r[no]??'').trim(),prod=String(r[product]??'').trim(),amount=Number(String(r[qty]??'').replace(/[,\s]/g,''));
+  if(!orderNo||!prod||!Number.isFinite(amount)||amount<=0)continue;
+  extractedOrders.push({no:orderNo,product:prod,target:amount,date:date>=0?String(r[date]??''):'',shift:shift>=0?String(r[shift]??''):'',source:inv>=0?String(r[inv]??''):source});
+ }
+}
+async function readFileSmart(file){
+ const ext=file.name.split('.').pop().toLowerCase();
+ if(['xlsx','xls','csv'].includes(ext)){
+  const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array',cellDates:true});
+  wb.SheetNames.forEach(name=>{const rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:false,defval:''});parseRows(rows,file.name)});
+  return;
+ }
+ if(ext==='docx'){
+  const res=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+  const lines=res.value.split(/\r?\n/).map(x=>x.split(/\t|\s{2,}/).filter(Boolean));parseRows(lines,file.name);return;
+ }
+ if(ext==='pdf'){
+  if(!window.pdfjsLib)throw Error('تعذر تحميل قارئ PDF. تحقق من اتصال الإنترنت.');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i),content=await page.getTextContent();let text=content.items.map(x=>x.str).join(' ');let lines=text.split(/(?=\b\d{2,4}[\/-]\d{1,4}\b)/).map(x=>x.split(/\s{2,}/));parseRows(lines,file.name)}
+  return;
+ }
+ if(['png','jpg','jpeg','webp'].includes(ext)){
+  if(!window.Tesseract)throw Error('تعذر تحميل قارئ الصور. تحقق من اتصال الإنترنت.');
+  importStatus('جارٍ قراءة الصورة ضوئياً، قد يستغرق ذلك بعض الوقت...');
+  const result=await Tesseract.recognize(file,'ara+eng',{logger:m=>{if(m.status==='recognizing text')importStatus('قراءة الصورة: '+Math.round((m.progress||0)*100)+'%')}});
+  const lines=result.data.text.split(/\r?\n/).map(x=>x.split(/\s{2,}|\t/).filter(Boolean));parseRows(lines,file.name);return;
+ }
+ throw Error('صيغة غير مدعومة: '+ext);
+}
+function renderReview(){
+ $('reviewPanel').classList.remove('hidden');$('reviewCount').textContent=extractedOrders.length+' أوردر';
+ $('reviewRows').innerHTML=extractedOrders.map((o,i)=>`<tr>
+ <td><input value="${esc(o.no)}" onchange="extractedOrders[${i}].no=this.value"></td>
+ <td><input value="${esc(o.product)}" onchange="extractedOrders[${i}].product=this.value"></td>
+ <td><input type="number" min="1" value="${o.target}" onchange="extractedOrders[${i}].target=Number(this.value)"></td>
+ <td><input value="${esc(o.date)}" onchange="extractedOrders[${i}].date=this.value"></td>
+ <td><input value="${esc(o.shift)}" onchange="extractedOrders[${i}].shift=this.value"></td>
+ <td><input value="${esc(o.source)}" onchange="extractedOrders[${i}].source=this.value"></td>
+ <td><button class="btn danger" onclick="extractedOrders.splice(${i},1);renderReview()">حذف</button></td></tr>`).join('');
+}
+$('analyzeFiles').onclick=async()=>{
+ const files=[...$('planFiles').files];if(!files.length)return alert('اختر ملفاً واحداً على الأقل.');
+ extractedOrders=[];$('reviewPanel').classList.add('hidden');importStatus('بدأ تحليل الملفات...');
+ let errors=[];
+ for(const f of files){try{await readFileSmart(f)}catch(e){errors.push(f.name+': '+e.message)}}
+ // Avoid duplicate records from repeated sheets/files.
+ const seen=new Set();extractedOrders=extractedOrders.filter(o=>{const k=o.no+'|'+o.product+'|'+o.target;if(seen.has(k))return false;seen.add(k);return true});
+ if(extractedOrders.length){renderReview();importStatus('تم استخراج '+extractedOrders.length+' أوردر. راجع البيانات وعدّلها قبل الاعتماد.'+(errors.length?' تعذر تحليل بعض الملفات: '+errors.join(' | '):''))}
+ else importStatus('لم يتم التعرف تلقائياً على صفوف الأوردرات. قد يكون تنسيق الجدول مختلفاً أو الملف صورة/مسحاً ضوئياً غير واضح. '+(errors.join(' | ')||'جرّب ملفاً أوضح أو أرسل نموذجاً لنضبط طريقة القراءة.'));
+};
+$('clearImport').onclick=()=>{$('planFiles').value='';extractedOrders=[];$('reviewPanel').classList.add('hidden');importStatus('',false)};
+$('importApproved').onclick=()=>{
+ if(!extractedOrders.length)return alert('لا توجد بيانات لاعتمادها.');
+ let invalid=extractedOrders.find(o=>!o.no.trim()||!o.product.trim()||!Number.isFinite(Number(o.target))||Number(o.target)<=0);
+ if(invalid)return alert('راجع رقم أمر الشغل والمنتج والكمية في الصفوف.');
+ let duplicates=extractedOrders.filter(x=>orders.some(o=>o.no===x.no&&o.product===x.product));
+ if(duplicates.length&&!confirm('يوجد '+duplicates.length+' أوردر مطابق بالفعل في الخطة. هل تريد تخطي المكرر وإضافة الباقي؟'))return;
+ let added=0;
+ extractedOrders.forEach(x=>{if(orders.some(o=>o.no===x.no&&o.product===x.product))return;orders.unshift({id:String(Date.now())+'_'+added,no:x.no.trim(),product:x.product.trim(),target:Number(x.target),stock:0,stockSource:'',line:'',week:$('week').value,importDate:x.date,importShift:x.shift,sourceFile:x.source});added++});
+ save();extractedOrders=[];$('reviewPanel').classList.add('hidden');$('planFiles').value='';importStatus('تم استيراد '+added+' أوردر إلى خطة التنفيذ. أضف رواكد الثلاجات من إدارة الخطة عند الحاجة.');show('plan');
+};
+
 render();
-</script>
-</body></html>
+</script></body></html>
